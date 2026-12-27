@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const StravaClient = require('../strava/client');
-const { convertToGPX } = require('../strava/utils');
+const { convertToGPX, getStravaId } = require('../strava/utils');
 
 // 1. Try to load local .env file if it exists for local development
 const envPath = path.join(__dirname, '..', '..', '.env');
@@ -84,7 +84,8 @@ async function main() {
 
     let downloadCount = 0;
     for (const run of runs) {
-      const activityId = run.id.toString();
+      // Prefer id_str: Strava activity IDs may exceed Number.MAX_SAFE_INTEGER after June 2027
+      const activityId = getStravaId(run);
 
       if (existingActivityIds.has(activityId)) {
         console.log(`[Skipped] Run "${run.name}" (ID: ${activityId}) already downloaded.`);

@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const StravaClient = require('../src/strava/client');
-const { escapeXml, convertToGPX } = require('../src/strava/utils');
+const { escapeXml, convertToGPX, getStravaId } = require('../src/strava/utils');
 
 test.describe('Strava Integration Tests', () => {
   test.describe('escapeXml utility', () => {
@@ -13,6 +13,23 @@ test.describe('Strava Integration Tests', () => {
       );
       assert.equal(escapeXml(''), '');
       assert.equal(escapeXml(null), '');
+    });
+  });
+
+  test.describe('getStravaId utility', () => {
+    test.it('should prefer id_str over id', () => {
+      // 9007199254740993 is not representable as a JS number (2^53 + 1)
+      const parsed = JSON.parse('{"id": 9007199254740993, "id_str": "9007199254740993"}');
+      assert.equal(getStravaId(parsed), '9007199254740993');
+    });
+
+    test.it('should fall back to id when id_str is absent', () => {
+      assert.equal(getStravaId({ id: 12345 }), '12345');
+    });
+
+    test.it('should throw when no identifier is present', () => {
+      assert.throws(() => getStravaId({}));
+      assert.throws(() => getStravaId(null));
     });
   });
 

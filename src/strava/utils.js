@@ -59,7 +59,28 @@ ${trkpts}    </trkseg>
 </gpx>`;
 }
 
+/**
+ * Returns the identifier of a Strava object (activity or athlete) as a string.
+ * Strava is moving to 64-bit IDs (from June 1, 2027), which JavaScript numbers cannot
+ * represent safely, so the string-based `id_str` field is preferred over `id`.
+ * @param {object} obj A Strava activity or athlete object
+ * @returns {string} The ID as a string
+ */
+function getStravaId(obj) {
+  if (!obj) {
+    throw new Error('A Strava object is required to resolve its ID.');
+  }
+  if (obj.id_str !== undefined && obj.id_str !== null && obj.id_str !== '') {
+    return String(obj.id_str);
+  }
+  if (obj.id === undefined || obj.id === null) {
+    throw new Error('Strava object has neither id_str nor id.');
+  }
+  return String(obj.id);
+}
+
 module.exports = {
   escapeXml,
   convertToGPX,
+  getStravaId,
 };

@@ -1,3 +1,7 @@
+// Current Strava API base URL. Strava plans to move to https://v3.api.strava.com in early 2027
+// (date TBC). Keep using this URL until Strava announces availability of the new one.
+const API_BASE_URL = 'https://www.strava.com/api/v3';
+
 /**
  * Reusable, lightweight, dependency-free client for interacting with the Strava API.
  */
@@ -70,12 +74,9 @@ class StravaClient {
     if (after) params.append('after', after.toString());
     if (before) params.append('before', before.toString());
 
-    const response = await fetch(
-      `https://www.strava.com/api/v3/athlete/activities?${params.toString()}`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      }
-    );
+    const response = await fetch(`${API_BASE_URL}/athlete/activities?${params.toString()}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
 
     if (!response.ok) {
       const errText = await response.text();
@@ -96,7 +97,7 @@ class StravaClient {
     }
     const token = await this.getAccessToken();
     const response = await fetch(
-      `https://www.strava.com/api/v3/activities/${activityId}/streams?keys=latlng,time&key_by_type=true`,
+      `${API_BASE_URL}/activities/${activityId}/streams?keys=latlng,time&key_by_type=true`,
       {
         headers: { Authorization: `Bearer ${token}` },
       }
