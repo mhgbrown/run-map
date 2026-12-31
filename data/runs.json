@@ -1,8 +1,8 @@
 {
   "locations": [
     {
-      "lat": 37.98471,
-      "lon": 23.71609,
+      "lat": 37.99364,
+      "lon": 23.73301,
       "name": "Athens, Greece"
     },
     {
@@ -267,9 +267,38 @@
     "coords_part_73.json",
     "coords_part_74.json",
     "coords_part_75.json",
-    "coords_part_76.json"
+    "coords_part_76.json",
+    "coords_part_77.json"
   ],
   "runs": [
+    {
+      "id": "2026-12-30T19:21:59Z",
+      "date": "2026-12-30T19:21:59Z",
+      "sport": "Running",
+      "distanceMeters": 2597,
+      "durationSeconds": 782,
+      "paceSecondsPerKm": 301,
+      "startCoordinate": [
+        37.99364,
+        23.73301
+      ],
+      "chunkFile": "coords_part_77.json",
+      "locationIndex": 0
+    },
+    {
+      "id": "2026-12-30T16:55:07Z",
+      "date": "2026-12-30T16:55:07Z",
+      "sport": "Running",
+      "distanceMeters": 8910,
+      "durationSeconds": 3014,
+      "paceSecondsPerKm": 338,
+      "startCoordinate": [
+        37.98469,
+        23.71621
+      ],
+      "chunkFile": "coords_part_77.json",
+      "locationIndex": 0
+    },
     {
       "id": "2026-12-22T17:11:19Z",
       "date": "2026-12-22T17:11:19Z",
